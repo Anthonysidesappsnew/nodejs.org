@@ -1,0 +1,272 @@
+{
+  "components": {
+    "header": {
+      "buttons": {
+        "theme": "Selectează tema",
+        "themeSystem": "Sistem",
+        "themeLightMode": "Luminoasă",
+        "themeDarkMode": "Întunecată"
+      }
+    },
+    "containers": {
+      "footer": {
+        "legal": "Drepturi de autor ale <foundationName>Fundației OpenJS</foundationName> și contributorilor Node.js. Toate drepturile rezervate. <foundationName>Fundația OpenJS</foundationName> deține și folosește mărci comerciale înregistrate. Pentru o listă a mărcilor comerciale ale <foundationName>Fundației OpenJS</foundationName>, te rog să consulți <trademarkPolicy>Politica noastră privind mărcile comerciale</trademarkPolicy> și <trademarkList>Lista mărcilor comerciale</trademarkList>. Mărcile comerciale și siglele care nu sunt indicate în <trademarkList>lista de mărci comerciale ale Fundației OpenJS</trademarkList> sunt mărci comerciale™ sau mărci comerciale înregistrate® ale deținătorilor respectivi. Utilizarea acestora nu implică nicio afiliere cu sau aprobare din partea acestora.",
+        "links": {
+          "foundationName": "Fundația OpenJS",
+          "aiCodingAssistantsPolicy": "Politica privind asistenții de programare bazați pe IA",
+          "termsOfUse": "Termeni de utilizare",
+          "privacyPolicy": "Politica de confidențialitate",
+          "bylaws": "Regulament intern",
+          "codeOfConduct": "Cod de conduită",
+          "trademarkPolicy": "Politica de mărci comerciale",
+          "trademarkList": "Listă de mărci înregistrate",
+          "cookiePolicy": "Politica de cookie-uri",
+          "security": "Politica de securitate"
+        },
+        "releasePills": {
+          "latestLTS": "Ultima versiune LTS",
+          "latestRelease": "Ultima lansare",
+          "latestAlpha": "Ultima versiune alfa"
+        }
+      },
+      "navBar": {
+        "controls": {
+          "toggle": "Comută meniul de navigare"
+        },
+        "links": {
+          "about": "Despre",
+          "download": "Descarcă",
+          "docs": "Documentație",
+          "betaDocs": "Documentație beta",
+          "learn": "Învață",
+          "blog": "Blog",
+          "contribute": "Contribuie"
+        }
+      }
+    },
+    "navigation": {
+      "about": {
+        "links": {
+          "about": "Despre Node.js",
+          "aboutSide": "Despre Node.js®",
+          "branding": "Brandul Node.js",
+          "governance": "Guvernarea proiectului",
+          "releases": "Lansări Node.js",
+          "security": "Raportare de securitate",
+          "partners": "Parteneri și susținători",
+          "eol": "End-of-Life (EOL)"
+        }
+      },
+      "getInvolved": {
+        "links": {
+          "getInvolved": "Implică-te",
+          "collabSummit": "Summit de colaborare",
+          "upcomingEvents": "Evenimente viitoare",
+          "contribute": "Contribuie la Node.js",
+          "codeOfConduct": "Cod de conduită"
+        }
+      }
+    },
+    "downloadReleasesTable": {
+      "version": "Node.js",
+      "codename": "Nume de cod",
+      "firstReleased": "Prima lansare",
+      "lastUpdated": "Ultima actualizare",
+      "status": "Stare",
+      "details": "Detalii"
+    },
+    "downloadsTable": {
+      "fileName": "Nume fișier",
+      "operatingSystem": "Sistem de operare",
+      "architecture": "Arhitectură"
+    },
+    "releaseModal": {
+      "title": "Node.js v{version} ({codename})",
+      "titleWithoutCodename": "Node.js v{version}",
+      "minorVersions": "Versiuni minore",
+      "ltsVersionFeaturesNotice": "Vrei funcționalități noi mai devreme? Instalează <link>cea mai recentă versiune Node.js</link> și testează cele mai noi îmbunătățiri!"
+    },
+    "eolAlert": {
+      "message": "Suportul comercial pentru versiunile trecute de faza de întreținere LTS este disponibil prin intermediul <link>programului de sustenabilitate a ecosistemului a partenerilor noștri OpenJS</link>"
+    },
+    "eolChip": {
+      "severity": {
+        "unknown": "Necunoscută",
+        "low": "Scazută",
+        "medium": "Medie",
+        "high": "Ridicată",
+        "critical": "Critică"
+      }
+    },
+    "eolModal": {
+      "title": "Node.js v{version} ({codename}) a ajuns la EOL",
+      "titleWithoutCodename": "Node.js v{version} a ajuns la EOL",
+      "vulnerabilitiesMessage": "Există {count}+ probleme de securitate cunoscute (CVE-uri) asociate cu această versiune de Node.js. CVE-urile (Common Vulnerabilities and Exposures) sunt identificatori pentru vulnerabilități de securitate raportate public. Dacă dai click pe un link CVE, vei fi direcționat către detalii tehnice suplimentare, cum ar fi modul în care funcționează vulnerabilitatea.",
+      "noVulnerabilitiesMessage": "În prezent, nu există CVE-uri (Common Vulnerabilities and Exposures) cunoscute asociate cu această versiune de Node.js. Totuși, asta nu înseamnă că este complet sigură — unele vulnerabilități pot să nu fi fost încă descoperite sau făcute publice. Dacă această versiune este învechită sau nu mai este susținută, este totuși o idee bună să iei în considerare actualizarea pentru a beneficia de cele mai recente remedieri și îmbunătățiri de securitate.",
+      "blogLinkText": "Blog",
+      "showUnknownSeverities": "Afișează vulnerabilități le cu severitate necunoscută",
+      "table": {
+        "cves": "CVE(urile)",
+        "severity": "Gravitate",
+        "overview": "Prezentare generală",
+        "details": "Detalii"
+      }
+    },
+    "eolTable": {
+      "version": "Versiune",
+      "codename": "Nume de cod",
+      "lastUpdated": "Ultima actualizare",
+      "vulnerabilities": "Vulnerabilități",
+      "details": "Detalii",
+      "hideNonLts": "Ascunde versiunile non-LTS"
+    },
+    "minorReleasesTable": {
+      "version": "Versiune",
+      "links": "Legături",
+      "nApiVersion": "Versiune N-API",
+      "npmVersion": "Versiune npm",
+      "v8Version": "Versiune V8",
+      "actions": {
+        "changelog": "Istoric de modificări",
+        "docs": "Documentație"
+      }
+    },
+    "releaseOverview": {
+      "firstReleased": "Prima lansare",
+      "lastUpdated": "Ultima actualizare",
+      "minorVersions": "Versiuni minore",
+      "nApiVersion": "Versiune N-API",
+      "npmVersion": "Versiune npm",
+      "v8Version": "Versiune V8"
+    },
+    "common": {
+      "alertBox": {
+        "info": "Informații",
+        "warning": "Avertizare"
+      },
+      "breadcrumbs": {
+        "navigateToHome": "Navighează la prima pagină"
+      },
+      "codebox": {
+        "copy": "Copiază în clipbord",
+        "copied": "Copiat în clipbord!"
+      },
+      "pagination": {
+        "previous": "Înapoi",
+        "previousAriaLabel": "Pagina anterioară",
+        "next": "Înainte",
+        "nextAriaLabel": "Pagina următoare",
+        "defaultLabel": "Paginare",
+        "pageLabel": "Mergi la pagina {pageNumber}"
+      },
+      "sidebar": {
+        "title": "Schimbă pagina"
+      },
+      "languageDropdown": {
+        "label": "Alege limba"
+      },
+      "skipToContent": "Sari la conținut"
+    },
+    "metabar": {
+      "lastUpdated": "Ultima actualizare",
+      "readingTime": "Durată de citire",
+      "author": "Autor",
+      "authors": "Autori",
+      "contribute": "Contribuie",
+      "contributeText": "Editează această pagină",
+      "tableOfContents": "Cuprins",
+      "metadata": "Metadate articol"
+    },
+    "banner": {
+      "default": "Anunț",
+      "warning": "Notificare de avertizare",
+      "error": "Notificare de eroare",
+      "close": "Închide banner"
+    },
+    "search": {
+      "searchPlaceholder": "Începe să tastezi...",
+      "noResultsFoundFor": "Niciun rezultat găsit pentru",
+      "keyboardShortcuts": {
+        "select": "pentru a selecta",
+        "navigate": "pentru a naviga",
+        "close": "pentru a închide"
+      }
+    },
+    "blog": {
+      "blogHeader": {
+        "subtitle": "Cele mai recente noutăți despre Node.js, ghiduri de migrare și rezumate ale evenimentelor",
+        "rssLink": "Flux RSS"
+      }
+    }
+  },
+  "layouts": {
+    "blog": {
+      "title": "Blog",
+      "selectCategory": "Categorii",
+      "categories": {
+        "all": "Toate",
+        "announcements": "Anunțuri",
+        "release": "Lansări",
+        "vulnerability": "Vulnerabilități",
+        "community": "Comunitate",
+        "feature": "Funcționalitate",
+        "module": "Modul",
+        "npm": "npm",
+        "uncategorized": "Fără categorie",
+        "video": "Video",
+        "weekly": "Actualizări săptămânale",
+        "wg": "Grupuri de lucru",
+        "migrations": "Ghiduri de migrare",
+        "events": "Evenimente"
+      }
+    },
+    "error": {
+      "notFound": {
+        "title": "Pagina nu a putut fi găsită",
+        "description": "Regret, nu am putut găsi pagina pe care o cauți! Încearcă să începi din nou de pe prima pagină."
+      },
+      "internalServerError": {
+        "title": "Eroare internă de server",
+        "description": "Această pagină a generat o eroare nerecuperabilă."
+      },
+      "backToHome": "Înapoi la prima pagină"
+    },
+    "download": {
+      "buttons": {
+        "installer": "Instalator {os} (.{extension})",
+        "binary": "Binar autonom (.{extension})"
+      },
+      "dropdown": {
+        "platform": "Platformă",
+        "os": "Sistem de operare",
+        "version": "Versiune",
+        "packageManager": "Manager de pachete",
+        "unknown": "Necunoscut",
+        "platformGroups": {
+          "recommended": "Recomandate",
+          "community": "Comunitate"
+        }
+      },
+      "codeBox": {
+        "unsupportedVersionWarning": "Această versiune nu mai este întreținută. Te rog să utilizezi o versiune acceptată în prezent. <link>Află mai multe despre suportul EOL.</link>",
+        "alphaVersionWarning": "Versiunile Alpha sunt destinate testării timpurii și nu sunt recomandate pentru utilizarea în producție. API-urile acestora pot suferi modificări între versiuni. <link>Află mai multe despre versiunile Alpha.</link>",
+        "communityPlatformInfo": "Metodele de instalare care implică software comunitar sunt acceptate de echipele care întrețin acel software.",
+        "externalSupportInfo": "Dacă întâmpini orice problemă, te rog să vizitezi site-ul web <link>{platform}</link>",
+        "noScriptDetected": "Această pagină necesită JavaScript. Poți descărca Node.js fără JavaScript, vizitând direct <link>pagina arhivei de descărcări</link>.",
+        "platformInfo": {
+          "default": "{platform} și scripturile lor de instalare nu sunt întreținute de proiectul Node.js.",
+          "nvm": "„nvm” este un manager de versiuni Node.js multiplatformă.",
+          "fnm": "„fnm” este un manager de versiuni Node.js multiplatformă.",
+          "brew": "Homebrew este un manager de pachete pentru macOS și Linux.",
+          "choco": "Chocolatey este un manager de pachete pentru Windows.",
+          "docker": "Docker este o platformă de containerizare.",
+          "n": "„n” este un manager de versiuni Node.js multiplatformă.",
+          "asdf": "„asdf” este un manager de versiuni multiplatformă care acceptă mai multe limbi.",
+          "vp": "„Vite+” este un lanț de instrumente unificat pentru dezvoltarea web cu gestionarea versiunilor Node.js.",
+          "zeroinstall": "0install este un manager de pachete descentralizat și multiplatformă."
+        }
+      }
+    },
+    "logo": "Logo-ul Node.js"
+  }
+}

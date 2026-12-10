@@ -1,12 +1,128 @@
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: "/"
+    directory: '/'
     schedule:
-      interval: weekly
+      interval: monthly
+    labels:
+      - 'dependencies'
+      - 'github_actions'
+      - 'github_actions:pull-request'
+      - 'auto-merge'
+    commit-message:
+      prefix: chore(deps)
+    cooldown:
+      default-days: 7
+    groups:
+      # Fallback group for all minor/patch updates
+      actions:
+        update-types:
+          - patch
+          - minor
     open-pull-requests-limit: 10
+
   - package-ecosystem: npm
-    directory: "/"
+    directory: '/'
+    versioning-strategy: increase
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
+      interval: monthly
+    labels:
+      - 'dependencies'
+      - 'javascript'
+      - 'github_actions:pull-request'
+      - 'auto-merge'
+    commit-message:
+      prefix: chore(deps)
+    cooldown:
+      default-days: 7
+    groups:
+      lint:
+        patterns:
+          - '@eslint/*'
+          - '@typescript-eslint/*'
+          - acorn
+          - eslint
+          - eslint-*
+          - lint-staged
+          - prettier
+          - prettier-*
+          - stylelint
+          - stylelint-*
+          - typescript-eslint
+          - unified
+        exclude-patterns:
+          - 'eslint-plugin-storybook'
+          - 'prettier-plugin-tailwindcss'
+      mdx:
+        patterns:
+          - '@vcarl/remark-headings'
+          - '@shikijs/*'
+          - '@mdx-js/*'
+          - hast-util-*
+          - rehype-*
+          - remark-*
+          - shiki
+          - sval
+          - unist-util-*
+          - vfile
+          - vfile-*
+          - reading-time
+          - twoslash
+      orama:
+        patterns:
+          - '@orama/*'
+          - '@oramacloud/*'
+      radix:
+        patterns:
+          - '@radix-ui/*'
+      react:
+        patterns:
+          - 'react'
+          - 'react-dom'
+          - '@types/react'
+      storybook:
+        patterns:
+          - 'storybook'
+          - '@storybook/*'
+          - 'eslint-plugin-storybook'
+      styling:
+        patterns:
+          - '@savvywombat/tailwindcss-grid-areas'
+          - '@tailwindcss/*'
+          - 'prettier-plugin-tailwindcss'
+          - 'tailwindcss'
+      testing:
+        patterns:
+          - '@testing-library/*'
+          - '@reporters/*'
+          - global-jsdom
+          - jsdom
+          - tsx
+      vercel:
+        patterns:
+          - '@next/*'
+          - '@opentelemetry/*'
+          - '@vercel/*'
+          - next
+          - next-*
+          - turbo
+      # Fallback groups for all other minor/patch updates
+      production:
+        dependency-type: production
+        update-types:
+          - patch
+          - minor
+      development:
+        dependency-type: development
+        update-types:
+          - patch
+          - minor
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # @vercel/otel 2.x peers on these packages at <0.300.0
+      - dependency-name: '@opentelemetry/instrumentation'
+        versions: ['>=0.300.0']
+      - dependency-name: '@opentelemetry/sdk-logs'
+        versions: ['>=0.300.0']
+    open-pull-requests-limit: 20

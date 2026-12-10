@@ -1,0 +1,59 @@
+---
+title: تحميل ®Node.js
+layout: download-archive
+---
+
+<WithDownloadArchive>
+  {({ binaries, installers, version, release, releases, sources }) => (
+    <>
+      <h1>أرشيف تنزيلات Node.js®</h1>
+
+      <h2 className="flex items-center gap-2">
+        <img
+          src="/static/logos/jsIconGreen.svg"
+          alt="Node.js Logo"
+          width="24"
+          height="24"
+        />
+        {version}
+        {release.codename && ` (${release.codename})`}
+      </h2>
+
+      <ReleaseAlertBox release={release} releases={releases} />
+
+      <ReleaseOverview release={release} />
+
+      <ul className='flex list-none flex-col gap-2 p-0 text-sm'>
+        <li>
+          اطّلع على <LinkWithArrow href={`https://github.com/nodejs/node/releases/tag/${version}`}>سجل التغييرات</LinkWithArrow> أو <Link href={`/blog/release/${version}`}>مقالة المدونة</Link> الخاصة بهذا الإصدار.
+        </li>
+        <li>
+          تعرّف على المزيد حول <Link href="/about/previous-releases">إصدارات Node.js</Link>، بما في ذلك جدول الإصدارات وحالة الدعم طويل الأمد (LTS).
+        </li>
+
+        <li>
+          <LinkWithArrow href={sources.shasum}>ملفات SHASUMS الموقّعة</LinkWithArrow> الخاصة بملفات الإصدار. تعرّف على كيفية <LinkWithArrow href="https://github.com/nodejs/node#verifying-binaries">التحقق من</LinkWithArrow> ملفات SHASUMS الموقّعة.
+        </li>
+
+        <li>
+          نزّل <LinkWithArrow href={sources.tarball} >الشيفرة المصدرية لـ Node.js {version}</LinkWithArrow> في ملف tarball موقّع.
+        </li>
+
+      </ul>
+
+      <h2>إصدارات أخرى</h2>
+      <ReleaseSelect placeholder={version} defaultValue={`/download/archive/${version}`} className="w-64"/>
+
+      <h2>تنزيل الملفات الثنائية</h2>
+      <DownloadsTable source={binaries} />
+
+      <h2>حزم التثبيت</h2>
+      <DownloadsTable source={installers} />
+
+      <h2>الإصدارات الثانوية</h2>
+      <MinorReleasesTable releases={release.minorVersions} />
+    </>
+
+)}
+
+</WithDownloadArchive>

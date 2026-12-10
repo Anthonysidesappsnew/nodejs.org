@@ -1,16 +1,58 @@
-# Generated HTML and other static files
-build/
 # Commonly ignored Node.js files
-node_modules/
+node_modules
+.env.*
+
+# npm Compatibility
+# https://github.com/nodejs/nodejs.org/discussions/5334#discussioncomment-12827850
 npm-debug.log
-.npm/
+.npm
+package-lock.json
 
-# OSX system files, the bane of our existence
+# Next.js Build Output
+apps/site/.next
+apps/site/build
+apps/site/public/blog-data.json
+apps/site/next-env.d.ts
+
+# Generated Build Artifacts
+platforms/cloudflare/generated
+
+# Test Runner
+junit.xml
+lcov.info
+
+# Distributed Files
+dist
+
+# Storybook
+storybook-static
+build-storybook.log
+.nyc_output
+
+# Vercel Files
+.vercel
+.turbo
+cache
+
+# Cache Files
+.eslintmdcache
+.stylelintcache
+.prettiercache
+
+# TypeScript
+tsconfig.tsbuildinfo
+dist/
+
+# Cloudflare Build Output
+apps/site/.open-next
+apps/site/.wrangler
+
+## Playwright
+test-results
+playwright-report
+
+## MacOS Ignored Files
 .DS_Store
-.AppleDouble
-.LSOverride
 
-# Netlify
-.netlify
-
-.cache/
+## Other Files
+.env

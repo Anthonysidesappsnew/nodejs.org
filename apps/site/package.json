@@ -1,0 +1,141 @@
+{
+  "name": "@node-core/website",
+  "type": "module",
+  "scripts": {
+    "build": "cross-env NODE_NO_WARNINGS=1 next build",
+    "build:blog-data": "cross-env NODE_NO_WARNINGS=1 node ./scripts/blog-data/index.mjs",
+    "build:blog-data:watch": "node --watch --watch-path=pages/en/blog ./scripts/blog-data/index.mjs",
+    "predeploy": "node --run build:blog-data",
+    "deploy": "cross-env NEXT_PUBLIC_STATIC_EXPORT=true node --run build",
+    "predev": "node --run build:blog-data",
+    "dev": "cross-env NODE_NO_WARNINGS=1 next dev",
+    "lint": "node --run lint:js && node --run lint:css && node --run lint:md",
+    "lint:fix": "node --run lint:js:fix && node --run lint:css:fix && node --run lint:md:fix",
+    "lint:css": "stylelint \"**/*.css\" --allow-empty-input --cache --cache-strategy=content --cache-location=.stylelintcache",
+    "lint:css:fix": "node --run lint:css -- --fix",
+    "lint:js": "eslint \"**/*.{js,mjs,ts,tsx}\"",
+    "lint:js:fix": "node --run lint:js -- --fix",
+    "lint:md": "eslint \"**/*.md?(x)\" --cache --cache-strategy=content --cache-location=.eslintmdcache",
+    "lint:md:fix": "node --run lint:md -- --fix",
+    "lint:types": "next typegen && tsc --noEmit",
+    "playwright": "playwright test",
+    "scripts:release-post": "cross-env NODE_NO_WARNINGS=1 node scripts/release-post/index.mjs",
+    "serve": "node --run dev",
+    "start": "cross-env NODE_NO_WARNINGS=1 next start",
+    "test": "node --run test:unit",
+    "test:unit": "cross-env NODE_NO_WARNINGS=1 node --experimental-test-coverage --test-coverage-exclude=**/*.test.* --experimental-test-module-mocks --enable-source-maps --import=global-jsdom/register --import=tsx --import=tests/setup.jsx --test **/*.test.*",
+    "test:unit:watch": "node --run test:unit -- --watch"
+  },
+  "dependencies": {
+    "@heroicons/react": "catalog:",
+    "@mdx-js/mdx": "^3.1.1",
+    "@node-core/rehype-shiki": "workspace:*",
+    "@node-core/ui-components": "workspace:*",
+    "@node-core/website-i18n": "workspace:*",
+    "@nodevu/core": "1.1.0",
+    "@orama/orama": "catalog:",
+    "@radix-ui/react-tabs": "catalog:",
+    "@radix-ui/react-tooltip": "catalog:",
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@vcarl/remark-headings": "~0.1.0",
+    "classnames": "catalog:",
+    "cross-env": "catalog:",
+    "feed": "~6.0.0",
+    "github-slugger": "~2.0.0",
+    "gray-matter": "~4.0.3",
+    "mdast-util-to-string": "catalog:",
+    "next": "catalog:",
+    "next-intl": "~4.16.1",
+    "next-themes": "~0.4.6",
+    "postcss-calc": "catalog:",
+    "react": "catalog:",
+    "react-dom": "^19.3.1",
+    "reading-time": "~1.5.0",
+    "rehype-autolink-headings": "~7.1.0",
+    "rehype-slug": "~6.0.0",
+    "remark-gfm": "catalog:",
+    "remark-reading-time": "~2.1.0",
+    "semver": "catalog:",
+    "sval": "^0.6.12",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "unist-util-visit": "catalog:",
+    "vfile": "~6.0.3",
+    "vfile-matter": "~5.0.1"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "catalog:",
+    "@next/eslint-plugin-next": "16.4.6",
+    "@node-core/remark-lint": "workspace:*",
+    "@orama/core": "catalog:",
+    "@playwright/test": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@types/mdast": "^4.0.4",
+    "@types/mdx": "^2.0.14",
+    "@types/semver": "~7.8.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "dedent": "catalog:",
+    "eslint-plugin-mdx": "~3.10.1",
+    "global-jsdom": "catalog:",
+    "handlebars": "4.7.10",
+    "jsdom": "^31.0.1",
+    "mdast-util-from-markdown": "^2.0.3",
+    "nock": "^15.0.6",
+    "remark-frontmatter": "^5.0.0",
+    "stylelint": "catalog:",
+    "stylelint-config-standard": "catalog:",
+    "stylelint-order": "catalog:",
+    "stylelint-selector-bem-pattern": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "user-agent-data-types": "0.4.3"
+  },
+  "peerDependencies": {
+    "@node-core/platform-cloudflare": "workspace:*",
+    "@node-core/platform-default": "workspace:*",
+    "@node-core/platform-vercel": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@node-core/platform-cloudflare": {
+      "optional": true
+    },
+    "@node-core/platform-default": {
+      "optional": true
+    },
+    "@node-core/platform-vercel": {
+      "optional": true
+    }
+  },
+  "imports": {
+    "#platform/analytics": {
+      "cloudflare": "@node-core/platform-cloudflare/analytics.mjs",
+      "vercel": "@node-core/platform-vercel/analytics.tsx",
+      "default": "@node-core/platform-default/analytics.mjs"
+    },
+    "#platform/instrumentation": {
+      "cloudflare": "@node-core/platform-cloudflare/instrumentation.mjs",
+      "vercel": "@node-core/platform-vercel/instrumentation.ts",
+      "default": "@node-core/platform-default/instrumentation.mjs"
+    },
+    "#platform/*": {
+      "cloudflare": "@node-core/platform-cloudflare/*",
+      "vercel": "@node-core/platform-vercel/*",
+      "default": "@node-core/platform-default/*"
+    },
+    "#site/*": [
+      "./*",
+      "./*.tsx",
+      "./*/index.tsx",
+      "./*.ts",
+      "./*/index.ts",
+      "./*.mjs",
+      "./*/index.mjs"
+    ]
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

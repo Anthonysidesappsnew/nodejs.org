@@ -1,0 +1,166 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      "dependsOn": [
+        "build:blog-data",
+        "@node-core/rehype-shiki#build",
+        "@node-core/remark-lint#build",
+        "@node-core/ui-components#build",
+        "@node-core/website-i18n#build"
+      ],
+      "cache": false,
+      "persistent": true,
+      "env": [
+        "VERCEL",
+        "VERCEL_URL",
+        "NEXT_PUBLIC_STATIC_EXPORT",
+        "NEXT_PUBLIC_STATIC_EXPORT_LOCALE",
+        "NEXT_PUBLIC_BASE_URL",
+        "NEXT_PUBLIC_DIST_URL",
+        "NEXT_PUBLIC_DOCS_URL",
+        "NEXT_PUBLIC_BASE_PATH",
+        "NEXT_PUBLIC_DATA_URL",
+        "NEXT_PUBLIC_CARBON_ADS_PRODUCTION",
+        "TURBO_CACHE",
+        "TURBO_TELEMETRY_DISABLED",
+        "TURBOPACK_STATS"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "build:blog-data",
+        "@node-core/rehype-shiki#build",
+        "@node-core/remark-lint#build",
+        "@node-core/ui-components#build",
+        "@node-core/website-i18n#build"
+      ],
+      "inputs": [
+        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx}",
+        "{app,components,layouts,pages,styles}/**/*.css",
+        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{app,pages}/**/*.{mdx,md}",
+        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+      ],
+      "outputs": [".next/**", "!.next/cache/**"],
+      "env": [
+        "VERCEL",
+        "VERCEL_URL",
+        "NEXT_PUBLIC_STATIC_EXPORT",
+        "NEXT_PUBLIC_STATIC_EXPORT_LOCALE",
+        "NEXT_PUBLIC_BASE_URL",
+        "NEXT_PUBLIC_DIST_URL",
+        "NEXT_PUBLIC_DOCS_URL",
+        "NEXT_PUBLIC_BASE_PATH",
+        "NEXT_PUBLIC_DATA_URL",
+        "NEXT_PUBLIC_CARBON_ADS_PRODUCTION",
+        "TURBO_CACHE",
+        "TURBO_TELEMETRY_DISABLED",
+        "TURBOPACK_STATS",
+        "ENABLE_EXPERIMENTAL_COREPACK"
+      ]
+    },
+    "start": {
+      "cache": false,
+      "persistent": true,
+      "env": [
+        "VERCEL",
+        "VERCEL_URL",
+        "NEXT_PUBLIC_STATIC_EXPORT",
+        "NEXT_PUBLIC_STATIC_EXPORT_LOCALE",
+        "NEXT_PUBLIC_BASE_URL",
+        "NEXT_PUBLIC_DIST_URL",
+        "NEXT_PUBLIC_DOCS_URL",
+        "NEXT_PUBLIC_BASE_PATH",
+        "NEXT_PUBLIC_DATA_URL",
+        "NEXT_PUBLIC_CARBON_ADS_PRODUCTION",
+        "TURBO_CACHE",
+        "TURBO_TELEMETRY_DISABLED",
+        "TURBOPACK_STATS"
+      ]
+    },
+    "deploy": {
+      "inputs": [
+        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx}",
+        "{app,components,layouts,pages,styles}/**/*.css",
+        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{app,pages}/**/*.{mdx,md}",
+        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+      ],
+      "outputs": [".next/**", "!.next/cache/**"],
+      "env": [
+        "VERCEL",
+        "VERCEL_URL",
+        "NEXT_PUBLIC_STATIC_EXPORT",
+        "NEXT_PUBLIC_STATIC_EXPORT_LOCALE",
+        "NEXT_PUBLIC_BASE_URL",
+        "NEXT_PUBLIC_DIST_URL",
+        "NEXT_PUBLIC_DOCS_URL",
+        "NEXT_PUBLIC_BASE_PATH",
+        "NEXT_PUBLIC_DATA_URL",
+        "NEXT_PUBLIC_CARBON_ADS_PRODUCTION",
+        "TURBO_CACHE",
+        "TURBO_TELEMETRY_DISABLED",
+        "TURBOPACK_STATS"
+      ]
+    },
+    "lint:js": {
+      "inputs": [
+        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx,mjs}",
+        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "public/**/*.{ts,js,json}",
+        "*.{json,ts,tsx}"
+      ]
+    },
+    "lint:md": {
+      "inputs": ["{app,pages}/**/*.{md,mdx}", "*.{md,mdx}"],
+      "outputs": [".eslintmdcache"]
+    },
+    "lint:css": {
+      "inputs": ["{app,components,layouts,pages,styles}/**/*.css"],
+      "outputs": [".stylelintcache"]
+    },
+    "lint:fix": {
+      "cache": false
+    },
+    "lint:types": {
+      "dependsOn": ["build:blog-data"],
+      "cache": false
+    },
+    "format": {
+      "cache": false
+    },
+    "test:unit": {
+      "dependsOn": [
+        "build:blog-data",
+        "@node-core/rehype-shiki#build",
+        "@node-core/remark-lint#build",
+        "@node-core/ui-components#build",
+        "@node-core/website-i18n#build"
+      ],
+      "inputs": [
+        "{app,components,hooks,i18n,layouts,middlewares,pages,providers,types,util}/**/*.{ts,tsx,mjs}",
+        "{app,components,layouts,pages,styles}/**/*.css",
+        "{next-data,scripts,i18n}/**/*.{mjs,json}",
+        "{app,pages}/**/*.{mdx,md}",
+        "*.{md,mdx,json,ts,tsx,mjs,yml}"
+      ],
+      "outputs": ["coverage/**", "junit.xml"]
+    },
+    "build:blog-data": {
+      "inputs": ["{pages}/**/*.{mdx,md}"],
+      "outputs": ["public/blog-data.json"],
+      "env": [
+        "VERCEL_URL",
+        "TURBO_CACHE",
+        "TURBO_TELEMETRY_DISABLED",
+        "TURBOPACK_STATS",
+        "ENABLE_EXPERIMENTAL_COREPACK"
+      ]
+    },
+    "scripts:release-post": {
+      "cache": false
+    }
+  }
+}

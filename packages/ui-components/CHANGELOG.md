@@ -1,0 +1,55 @@
+# @node-core/ui-components
+
+## 1.8.1
+
+### Patch Changes
+
+- [#9235](https://github.com/nodejs/nodejs.org/pull/9235) [`d09eb7c`](https://github.com/nodejs/nodejs.org/commit/d09eb7c112c8272afd451229f10b26cf2e3d89d8) Thanks [@ovflowd](https://github.com/ovflowd)! - Stop installing `@vcarl/remark-headings` and `@orama/orama` at runtime. The `Heading` type now comes from `#ui/types`, and `@orama/orama` is only used by Storybook.
+
+## 1.8.0
+
+### Minor Changes
+
+- [#9182](https://github.com/nodejs/nodejs.org/pull/9182) [`e1be372`](https://github.com/nodejs/nodejs.org/commit/e1be37253152778efae4445e6d65c61371898ecd) Thanks [@liangmiQwQ](https://github.com/liangmiQwQ)! - Add the Vite+ installation method icon and description.
+
+### Patch Changes
+
+- [#9142](https://github.com/nodejs/nodejs.org/pull/9142) [`bece5aa`](https://github.com/nodejs/nodejs.org/commit/bece5aa8daa400136db3d6c194dfd37733f57832) Thanks [@btea](https://github.com/btea)! - In the light theme, the background color of items in the history change component that contain code elements is incorrect when hovering.
+
+- [#9177](https://github.com/nodejs/nodejs.org/pull/9177) [`c059a31`](https://github.com/nodejs/nodejs.org/commit/c059a31638452ab879553c8879b38121090457aa) Thanks [@dcavalcante](https://github.com/dcavalcante)! - Fix monospace box-drawing alignment on platforms without compatible system fonts
+
+- [#9148](https://github.com/nodejs/nodejs.org/pull/9148) [`f50e151`](https://github.com/nodejs/nodejs.org/commit/f50e151d9ca399e7dcff07c19cf177a6907cf9b3) Thanks [@Botato300](https://github.com/Botato300)! - Fix sidebar height
+
+## 1.7.6
+
+### Patch Changes
+
+- [#9097](https://github.com/nodejs/nodejs.org/pull/9097) [`27ec25e`](https://github.com/nodejs/nodejs.org/commit/27ec25e2dcac8074e60443e6f8b2a73131e4b699) Thanks [@avivkeller](https://github.com/avivkeller)! - Resolve the `#ui/*` import alias to the compiled output by default, so consumers
+  of the published package no longer need to opt into a bundler-specific
+  `rolldown` resolution condition. The uncompiled sources stay reachable through
+  the new `source` condition, which this repository's own tooling opts into.
+
+- [#9115](https://github.com/nodejs/nodejs.org/pull/9115) [`e5ec412`](https://github.com/nodejs/nodejs.org/commit/e5ec412ed2c07f4543fdc4c838fca9b212c0e2e4) Thanks [@avivkeller](https://github.com/avivkeller)! - Allow the ChangeHistory component to accept a ReactNode as it's content
+
+## 1.7.5
+
+### Patch Changes
+
+- [#9093](https://github.com/nodejs/nodejs.org/pull/9093) [`96e49e7`](https://github.com/nodejs/nodejs.org/commit/96e49e7265d2bf73b9a0a632c322d6c146aa498e) Thanks [@avivkeller](https://github.com/avivkeller)! - Quality-of-life style improvements
+
+- [#9062](https://github.com/nodejs/nodejs.org/pull/9062) [`58e004e`](https://github.com/nodejs/nodejs.org/commit/58e004e8e1177cf1a13162008444d982433b79c2) Thanks [@avivkeller](https://github.com/avivkeller)! - Widen the article layout to 120rem on 3xl screens and give the extra space to the
+  metabar, so table of contents entries no longer wrap.
+
+## 1.7.4
+
+### Patch Changes
+
+- [#9047](https://github.com/nodejs/nodejs.org/pull/9047) [`94e27d2`](https://github.com/nodejs/nodejs.org/commit/94e27d221d09665d7464498e3e9de37ac45168a1) Thanks [@avivkeller](https://github.com/avivkeller)! - Always mount CodeTabs, even when inactive
+
+- [#9020](https://github.com/nodejs/nodejs.org/pull/9020) [`0492dea`](https://github.com/nodejs/nodejs.org/commit/0492dea85e2a7096cf89e26c1e24d1c41b7d595f) Thanks [@avivkeller](https://github.com/avivkeller)! - Migrate package versioning and publishing to Changesets.
+
+- [#9024](https://github.com/nodejs/nodejs.org/pull/9024) [`ec199d0`](https://github.com/nodejs/nodejs.org/commit/ec199d069317b296cf88ef8c6cba0226a64ef9fd) Thanks [@avivkeller](https://github.com/avivkeller)! - Add a default `aria-label` to `ThemeToggle`.
+
+- [#9028](https://github.com/nodejs/nodejs.org/pull/9028) [`ca47d6f`](https://github.com/nodejs/nodejs.org/commit/ca47d6fa908901335705782ee71216f711fa87c8) Thanks [@avivkeller](https://github.com/avivkeller)! - Account for a possible wrapper between a code boxes `pre` and `code`.
+
+- [#9031](https://github.com/nodejs/nodejs.org/pull/9031) [`07a6844`](https://github.com/nodejs/nodejs.org/commit/07a684424a5895793899c20366bd9b4a0426be6b) Thanks [@avivkeller](https://github.com/avivkeller)! - Add light mode theming to code elements

@@ -1,0 +1,48 @@
+{
+  "title": "Node.js",
+  "description": "Node.js® is a free, open-source, cross-platform JavaScript runtime environment that lets developers create servers, web apps, command line tools and scripts.",
+  "favicon": "/static/images/favicons/favicon.png",
+  "accentColor": "#333",
+  "twitter": {
+    "username": "@nodejs",
+    "card": "summary",
+    "img": "/static/images/logo-hexagon-card.png",
+    "imgAlt": "The Node.js Hexagon Logo"
+  },
+  "rssFeeds": [
+    {
+      "title": "Node.js Blog",
+      "file": "blog.xml",
+      "category": "all"
+    },
+    {
+      "title": "Node.js Blog: Releases",
+      "file": "releases.xml",
+      "category": "release"
+    },
+    {
+      "title": "Node.js Blog: Vulnerability Reports",
+      "file": "vulnerability.xml",
+      "category": "vulnerability"
+    }
+  ],
+  "websiteBanners": {
+    "index": {
+      "startDate": "2026-12-09T00:00:00.000Z",
+      "endDate": "2026-12-16T00:00:00.000Z",
+      "text": "December Security Release is available",
+      "link": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+      "type": "warning"
+    }
+  },
+  "websiteBadges": {
+    "index": {
+      "startDate": "2026-08-17T00:00:00.000Z",
+      "endDate": "2026-09-18T00:00:00.000Z",
+      "kind": "default",
+      "title": "Be Heard",
+      "text": "Take the Node.js User Survey 2026",
+      "link": "https://linuxfoundation.surveymonkey.com/r/nodejs-users-2026"
+    }
+  }
+}
